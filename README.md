@@ -31,6 +31,7 @@ https://ubergoonz.github.io/mj-dw/docs/
 Run both the app and documentation development servers from the repository root:
 
 ```sh
+npm ci && npm ci --prefix docs-site
 ./_local-dev/start-dev.sh
 ```
 

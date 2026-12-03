@@ -13,7 +13,12 @@ fi
 CONCURRENTLY="$ROOT_DIR/node_modules/.bin/concurrently"
 
 if [[ ! -x "$CONCURRENTLY" ]]; then
-  echo "Project dependencies are missing. Run 'npm install' first." >&2
+  echo "Project dependencies are missing. Run 'npm ci' first." >&2
+  exit 1
+fi
+
+if [[ ! -x "$ROOT_DIR/docs-site/node_modules/.bin/docusaurus" ]]; then
+  echo "Documentation dependencies are missing. Run 'npm ci --prefix docs-site' first." >&2
   exit 1
 fi
 
